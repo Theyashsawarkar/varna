@@ -1,138 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>varna · One theme for every tool: sway, waybar, tmux, kitty, Neovim, notifications and more, live.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>varna: One theme for every tool: sway, waybar, tmux, kitty, Neovim, notifications and more, live.</title>
 <meta name="description" content="One theme for every tool: sway, waybar, tmux, kitty, Neovim, notifications and more, live.">
-<meta property="og:title" content="varna · One theme for every tool: sway, waybar, tmux, kitty, Neovim, notifications and more, live.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="varna: One theme for every tool: sway, waybar, tmux, kitty, Neovim, notifications and more, live.">
 <meta property="og:description" content="One theme for every tool: sway, waybar, tmux, kitty, Neovim, notifications and more, live.">
-<meta name="theme-color" content="#0e0f11">
+<meta property="og:image" content="https://varna.theyashsawarkar.dev/assets/tour/poster.webp">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<style>:root{--tool:#f4b4cc}.backdrop:before{background-image:url("assets/screenshots/cli.png")}</style>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tiro-vayu.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* the page waits, hidden, for its fonts (home.js then adds "ready"); if that never comes, show it anyway */
+document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("ready")},2500)</script>
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/home.js" defer></script>
 </head>
-<body class="home">
-<div class="backdrop" aria-hidden="true"></div>
-<header class="top"><div class="in">
-<a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>varna <small>वर्ण</small></span></a>
-<nav><a href="index.html" class="on">Overview</a><a href="changelog.html" class="">Changelog</a><a href="adr/index.html" class=" hide">Decisions</a><a class="gh" href="https://github.com/Theyashsawarkar/varna">GitHub</a></nav></div></header>
+<body id="top">
+<canvas class="breeze" aria-hidden="true"></canvas>
 <header class="hero">
-<img class="logo" src="assets/logo.svg" alt="varna logo" width="104" height="104">
-<h1>varna</h1>
-<div class="sa"><b lang="sa">वर्ण</b> <i>“colour”</i> · theme engine</div>
-<p class="lead">One theme for every tool: sway, waybar, tmux, kitty, Neovim, notifications and more, live.</p>
-<figure class="shloka"><p lang="sa">पश्य मे पार्थ रूपाणि शतशोऽथ सहस्रशः ।<br>नानाविधानि दिव्यानि नानावर्णाकृतीनि च ॥</p><figcaption>See my forms, by the hundreds and thousands: many kinds, divine, of many colours and shapes. <cite>Bhagavad Gītā 11.5</cite></figcaption></figure>
-<div class="cta"><a class="btn primary" href="#install">Install</a><a class="btn" href="https://github.com/Theyashsawarkar/varna">Source on GitHub</a><a class="btn" href="changelog.html">What's new in v0.1.14</a></div>
-<div class="meta"><span><b>v0.1.14</b> latest</span><span><b>15</b> releases</span><span><b>6</b> decisions recorded</span><span><b>MIT</b> license</span></div>
+  <a class="brand" href="#top" aria-label="varna"><img class="logo tile" src="assets/logo.svg" alt="" width="76" height="76"><span aria-hidden="true">varna</span></a>
+  <h1 class="verse long" lang="sa"><span class="sr-only" lang="en">varna. </span><span class="l1">पश्य मे पार्थ रूपाणि शतशोऽथ सहस्रशः ।</span><span class="l2">नानाविधानि दिव्यानि नानावर्णाकृतीनि च ॥</span></h1>
+  <p class="gloss">See my forms, by the hundreds and thousands: many kinds, divine, of many colours and shapes.<cite>Bhagavad Gītā 11.5</cite></p>
+  <div class="hero-row">
+    <div class="pitch">
+      <p class="lead">One theme, every tool, live.</p>
+      <p class="more">A Linux desktop is a dozen programs, each with its own colour settings in its own format. varna keeps one theme, a small TOML file of named colours, and writes each tool's own format from it, live: sway, waybar, tmux, kitty, Neovim, notifications and more.</p>
+      <div class="cta"><a class="btn primary" href="#install">Install varna</a><a class="btn" href="#features">See what it does</a></div>
+    </div>
+    <figure class="video still" id="tour"><img src="assets/screenshots/cli.png" alt="varna: One theme for every tool: sway, waybar, tmux, kitty, Neovim, notifications and more, live." loading="eager"></figure>
+  </div>
 </header>
-<figure class="shot"><img src="assets/screenshots/cli.png" alt="varna list shows every theme with a strip of its colours; varna apply rose-pine themes twelve tools and says where each file went" fetchpriority="high"></figure>
-<div class="wrap"><aside class="toc"><b>On this page</b><a class="l2" href="#features">Features</a><a class="l2" href="#install">Install</a><a class="l2" href="#getting-started">Getting started</a><a class="l2" href="#themes">Themes</a><a class="l2" href="#commands">Commands</a><a class="l2" href="#hooking-up-each-tool">Hooking up each tool</a><a class="l2" href="#a-tool-with-its-own-theme">A tool with its own theme</a><a class="l2" href="#making-a-theme">Making a theme</a><a class="l2" href="#theming-any-file">Theming any file</a><a class="l2" href="#for-tool-authors">For tool authors</a><a class="l2" href="#troubleshooting">Troubleshooting</a><a class="l2" href="#contributing">Contributing</a><a class="l2" href="#license">License</a></aside><article>
-<blockquote><p><em>Varna</em> (वर्ण) is Sanskrit for "colour".</p></blockquote>
-<p>A Linux desktop is a dozen programs, each with its own colour settings in its own format: hex codes in sway's config, CSS in waybar, <code>#{}</code> formats in tmux, a colour table in kitty, Lua in Neovim. Changing the look means editing all of them, and they drift apart. <strong>varna</strong> keeps one theme (a small TOML file of named colours) and writes each tool's colours from it, into a file the tool's config includes. Switch the theme and every tool changes within a second, reloaded in place.</p>
-<h2 id="features"><a class="anchor" href="#features">#</a>Features</h2>
-<ul><li><strong>Thirteen tools from one theme</strong>: sway (borders, gaps, corners), waybar, tmux (bar, borders, popups, copy mode), kitty, mako, Vyom panels, Neovim, powerlevel10k, fzf, lazygit, swaylock, btop, zathura and GTK apps, plus a JSON palette any program can read.</li><li><strong>Live</strong>: every running tool reloads in place (sway, waybar, every tmux server, every kitty window, every Neovim through its socket, mako, Vyom).</li><li><strong>Your configs stay yours</strong>: each tool includes one generated file; nothing else in its config is touched, and without varna it keeps working on its own values.</li><li><strong>Per-tool themes</strong>: <code>varna tool nvim tokyo-night</code> gives one tool its own theme while the rest follow the desktop.</li><li><strong>Ten themes to start</strong>: Vayu, Catppuccin Mocha and Latte, Rosé Pine and Dawn, Tokyo Night, Gruvbox, Nord, Kanagawa, Everforest; light/dark twins switch with <code>varna mode toggle</code>.</li><li><strong>Your own themes</strong>: <code>varna new &quot;Rose Dusk&quot; --from nord</code>, then edit the colours (or use <a href="https://github.com/Theyashsawarkar/vinyasa">vinyasa</a>'s editor).</li><li><strong>Any file</strong>: <code>varna template add</code> themes any config with <code>{{accent}}</code>-style placeholders.</li><li><strong>Safe</strong>: a typo in a template is an error, never a silently broken colour; a throwaway <code>HOME</code> never restyles the running desktop.</li><li><strong>No dependencies</strong> beyond Python 3.11's standard library.</li></ul>
-<h2 id="install"><a class="anchor" href="#install">#</a>Install</h2>
-<p>With <a href="https://github.com/Theyashsawarkar/kosha">kosha</a>: <code>kosha install varna</code>.</p>
-<p>Or the installer (clones into <code>~/.local/share/varna</code>, links <code>~/.local/bin/varna</code>, no root):</p>
-<pre class="code" data-lang="sh"><code>curl -fsSL https://raw.githubusercontent.com/Theyashsawarkar/varna/main/install.sh | bash</code></pre>
-<p>Or by hand: <code>git clone https://github.com/Theyashsawarkar/varna ~/.local/share/varna &amp;&amp; ln -s ~/.local/share/varna/bin/varna ~/.local/bin/varna</code>.</p>
-<h2 id="getting-started"><a class="anchor" href="#getting-started">#</a>Getting started</h2>
-<pre class="code" data-lang="sh"><code>varna doctor            # what each tool&#x27;s config needs to include (one line each)
-varna apply             # write and reload every tool with the current theme (Vayu)
-varna apply rose-pine   # switch
-varna set accent blue   # keep the theme, change the accent
-varna mode toggle       # its light / dark twin</code></pre>
-<p><a href="https://github.com/Theyashsawarkar/vinyasa">vinyasa</a>, Vayu's settings app, is a window over all of this: theme cards, accent swatches, a theme editor, and a per-tool page.</p>
-<p align="center">
-  <img alt="vinyasa's Theme page: a card per theme with a tiny desktop drawn in its colours, accent swatches below" src="assets/screenshots/vinyasa.png" width="84%">
-</p>
-<h2 id="themes"><a class="anchor" href="#themes">#</a>Themes</h2>
-<div class="table"><table><thead><tr><th>Theme</th><th>Variant</th><th>Accent</th></tr></thead><tbody><tr><td><code>vayu</code></td><td>dark</td><td>near-white on graphite glass, colour only for meaning: Vayu's own look (Spatial)</td></tr><tr><td><code>catppuccin-mocha</code> / <code>catppuccin-latte</code></td><td>dark / light</td><td>mauve</td></tr><tr><td><code>rose-pine</code> / <code>rose-pine-dawn</code></td><td>dark / light</td><td>iris</td></tr><tr><td><code>tokyo-night</code></td><td>dark</td><td>blue</td></tr><tr><td><code>gruvbox</code></td><td>dark</td><td>yellow</td></tr><tr><td><code>nord</code></td><td>dark</td><td>frost</td></tr><tr><td><code>kanagawa</code></td><td>dark</td><td>violet</td></tr><tr><td><code>everforest</code></td><td>dark</td><td>green</td></tr></tbody></table></div>
-<p><code>varna show &lt;theme&gt;</code> prints its palette and roles as swatches.</p>
-<h2 id="commands"><a class="anchor" href="#commands">#</a>Commands</h2>
-<div class="table"><table><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody><tr><td><code>varna</code> / <code>varna status</code></td><td>The desktop's theme, accent and each tool's pick</td></tr><tr><td><code>varna list</code></td><td>Every theme with its colours (<code>--json</code>)</td></tr><tr><td><code>varna apply [theme]</code></td><td>Switch (or re-apply) and reload every tool (<code>--only tmux,kitty</code>, <code>--no-reload</code>)</td></tr><tr><td><code>varna mode dark|light|toggle</code></td><td>The theme's light or dark twin</td></tr><tr><td><code>varna set &lt;setting&gt; &lt;value&gt;</code></td><td><code>accent</code>, <code>gtk on|off</code>, <code>ui.opacity</code>, <code>ui.glass</code>, <code>ui.gaps</code>, <code>ui.radius</code>, <code>ui.border_width</code>, <code>ui.font</code>, <code>ui.mono</code>, <code>ui.size</code>, <code>ui.mono_size</code></td></tr><tr><td><code>varna show [theme] [--tool t]</code></td><td>Palette and roles as swatches</td></tr><tr><td><code>varna tool &lt;tool&gt; [theme|follow]</code></td><td>One tool's own theme</td></tr><tr><td><code>varna tools</code></td><td>Every tool, its theme, and whether its config includes varna</td></tr><tr><td><code>varna new &lt;name&gt; [--from theme]</code></td><td>A theme of your own</td></tr><tr><td><code>varna edit &lt;theme&gt;</code></td><td>Open it in <code>$EDITOR</code> (a shipped theme is copied first)</td></tr><tr><td><code>varna delete &lt;theme&gt;</code></td><td>Delete a theme of yours</td></tr><tr><td><code>varna template add|remove|list</code></td><td>Theme any file</td></tr><tr><td><code>varna palette [--tool t]</code></td><td>The resolved colours as JSON</td></tr><tr><td><code>varna ensure</code></td><td>Write any missing file without reloading (run at login)</td></tr><tr><td><code>varna doctor</code></td><td>Check every theme and every tool's hook</td></tr></tbody></table></div>
-<p>Shorthand: <code>varna nord</code> = <code>varna apply nord</code>.</p>
-<h2 id="hooking-up-each-tool"><a class="anchor" href="#hooking-up-each-tool">#</a>Hooking up each tool</h2>
-<p>Each tool's config includes varna's file once. <code>varna doctor</code> checks every one and prints the line that's missing; put your current colours in the config before the include, and they become the fallback.</p>
-<div class="table"><table><thead><tr><th>Tool</th><th>Add to</th><th>Line</th></tr></thead><tbody><tr><td>sway</td><td><code>~/.config/sway/config</code>, at the end</td><td><code>include ~/.local/state/varna/sway*.conf</code></td></tr><tr><td>waybar</td><td><code>~/.config/waybar/style.css</code>, at the top</td><td><code>@import &quot;varna.css&quot;;</code> then use <code>@accent</code>, <code>@base</code>, <code>alpha(@red, 0.4)</code>...</td></tr><tr><td>tmux</td><td><code>~/.config/tmux/tmux.conf</code>, at the end</td><td><code>source-file -q ~/.local/state/varna/tmux.conf</code> (formats can use <code>#{@accent}</code>, <code>#{@ink}</code>...)</td></tr><tr><td>kitty</td><td><code>~/.config/kitty/kitty.conf</code>, at the end</td><td><code>include ~/.local/state/varna/kitty.conf</code></td></tr><tr><td>mako</td><td><code>~/.config/mako/config</code>, before the first <code>[section]</code></td><td><code>include=~/.local/state/varna/mako.conf</code></td></tr><tr><td>Vyom</td><td><code>~/.config/vyom/config.toml</code>, <code>[vyom]</code></td><td><code>css = [&quot;~/.local/state/varna/vyom.css&quot;]</code></td></tr><tr><td>Neovim</td><td><code>lua/varna.lua</code></td><td>reads <code>~/.local/state/varna/nvim.lua</code> into catppuccin's <code>color_overrides</code> (<a href="https://github.com/Theyashsawarkar/vayu/blob/main/nvim/.config/nvim/lua/varna.lua">example</a>)</td></tr><tr><td>powerlevel10k</td><td><code>~/.zshrc</code>, after <code>~/.p10k.zsh</code></td><td><code>source ~/.local/state/varna/p10k.zsh</code></td></tr><tr><td>fzf</td><td><code>~/.zshrc</code></td><td><code>source ~/.local/state/varna/fzf.sh</code> (sets <code>FZF_DEFAULT_OPTS</code>, <code>$VARNA_FZF_COLORS</code> and <code>$VARNA_RGB_ACCENT</code>, <code>$VARNA_RGB_FG</code>... for scripts' own colours)</td></tr><tr><td>lazygit</td><td><code>~/.zshrc</code></td><td><code>export LG_CONFIG_FILE=&quot;$HOME/.config/lazygit/config.yml,$HOME/.local/state/varna/lazygit.yml&quot;</code></td></tr><tr><td>swaylock</td><td>your lock command</td><td><code>swaylock $(cat ~/.local/state/varna/swaylock.args)</code></td></tr><tr><td>btop</td><td>your btop command</td><td><code>btop -c ~/.local/state/varna/btop.conf</code> (varna sets its theme there; btop keeps its other settings in it)</td></tr><tr><td>zathura</td><td><code>~/.config/zathura/zathurarc</code>, at the end</td><td><code>include ../../.local/state/varna/zathurarc</code> (relative to the zathurarc: zathura expands no <code>~</code>; pages recoloured to the theme; Ctrl+r toggles)</td></tr><tr><td>GTK apps</td><td>nothing: <code>varna set gtk on</code></td><td>links <code>~/.config/gtk-{3,4}.0/gtk.css</code> (libadwaita's named colours)</td></tr></tbody></table></div>
-<p>waybar and mako refuse to start when an included file is missing: run <code>varna ensure</code> before them at login.</p>
-<h2 id="a-tool-with-its-own-theme"><a class="anchor" href="#a-tool-with-its-own-theme">#</a>A tool with its own theme</h2>
-<pre class="code" data-lang="sh"><code>varna tool nvim tokyo-night    # Neovim alone uses Tokyo Night
-varna tool nvim follow         # back to the desktop&#x27;s theme
-varna tools                    # who uses what</code></pre>
-<p><code>~/.config/varna/varna.toml</code> (written by varna and vinyasa; edit freely):</p>
-<pre class="code" data-lang="toml"><code>theme = &quot;rose-pine&quot;
-accent = &quot;iris&quot;            # optional: a palette name or a hex
-gtk = true
 
-[ui]
-gaps = 8
-opacity = 0.9              # the terminal&#x27;s background
-glass = 0.55               # every floating panel&#x27;s: Vyom, nāda, vinyasa, notifications (one look)
+<main class="wrap">
+  <section id="why" class="block" aria-labelledby="why-h">
+    <div class="head"><h2 id="why-h">Made to stay out of your way</h2><p>What varna is built around.</p></div>
+    <div class="ideas glass"><div class="idea"><span class="orb" aria-hidden="true"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 8.5 12 13.5l9.5-5Z"/><path d="m2.5 12.5 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/></svg></span><h3>Thirteen tools, one theme</h3><p>Change a colour once; every tool follows.</p></div><div class="idea"><span class="orb" aria-hidden="true"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3.5l2.5-6 4 12 2.5-6H21"/></svg></span><h3>Live</h3><p>Running programs change as you apply it.</p></div><div class="idea"><span class="orb" aria-hidden="true"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></span><h3>Your configs stay yours</h3><p>It writes one file each tool includes, nothing else.</p></div></div>
+  </section>
+  <section id="features" class="block" aria-labelledby="features-h">
+    <div class="head"><h2 id="features-h">What it does</h2><p>Everything varna does, in one list.</p></div>
+    <div class="group glass"><div class="feats"><div class="feat"><b>Thirteen tools from one theme</b><span>sway (borders, gaps, corners), waybar, tmux (bar, borders, popups, copy mode), kitty, mako, Vyom panels, Neovim, powerlevel10k, fzf, lazygit, swaylock, btop, zathura and GTK apps, plus a JSON palette…</span></div><div class="feat"><b>Live</b><span>every running tool reloads in place (sway, waybar, every tmux server, every kitty window, every Neovim through its socket, mako, Vyom).</span></div><div class="feat"><b>Your configs stay yours</b><span>each tool includes one generated file.</span></div><div class="feat"><b>Per-tool themes</b><span><code>varna tool nvim tokyo-night</code> gives one tool its own theme while the rest follow the desktop.</span></div><div class="feat"><b>Ten themes to start</b><span>Vayu, Catppuccin Mocha and Latte, Rosé Pine and Dawn, Tokyo Night, Gruvbox, Nord, Kanagawa, Everforest.</span></div><div class="feat"><b>Your own themes</b><span><code>varna new &quot;Rose Dusk&quot; --from nord</code>, then edit the colours (or use <a href="https://github.com/Theyashsawarkar/vinyasa">vinyasa</a>'s editor).</span></div><div class="feat"><b>Any file</b><span><code>varna template add</code> themes any config with <code>{{accent}}</code>-style placeholders.</span></div><div class="feat"><b>Safe</b><span>a typo in a template is an error, never a silently broken colour.</span></div><div class="feat"><b>No dependencies</b><span>beyond Python 3.11's standard library.</span></div></div></div>
+  </section>
+  <section id="install" class="block" aria-labelledby="install-h">
+    <div class="head"><h2 id="install-h">Install varna</h2><p>One line with kosha, or by hand from the repository.</p></div>
+    <div class="chan" role="radiogroup" aria-label="How to install" data-repo="Theyashsawarkar/varna">
+      <button class="ch glass" type="button" role="radio" aria-checked="true" data-cmd="kosha install varna">
+        <span class="top"><span class="dot" aria-hidden="true"></span><span class="name">With kosha</span><span class="ver" data-ver="stable"></span></span>
+        <span class="what">Vayu's package manager: the newest release, its dependencies, and updates with <code>kosha update</code>.</span>
+        <span class="tag good">The easy way</span></button>
+      <button class="ch glass" type="button" role="radio" aria-checked="false" tabindex="-1" data-cmd="curl -fsSL https://raw.githubusercontent.com/Theyashsawarkar/varna/main/install.sh | bash">
+        <span class="top"><span class="dot" aria-hidden="true"></span><span class="name">By hand</span><span class="ver">main</span></span>
+        <span class="what">Straight from the repository, without kosha. The guide has every step.</span>
+        <span class="tag wait">You keep it updated</span></button>
+    </div>
+    <pre class="snippet"><code id="install-cmd">kosha install varna</code><button class="copy" type="button">Copy</button></pre>
+    <div class="checks">
+      
+      <div><h3>It does</h3><p class="row"><i class="ok" aria-hidden="true">✓</i><span>Installs the newest release of varna</span></p><p class="row"><i class="ok" aria-hidden="true">✓</i><span>Brings what it depends on</span></p><p class="row"><i class="ok" aria-hidden="true">✓</i><span><code>kosha update</code> keeps it current; <code>kosha remove</code> takes it away</span></p></div>
+      <div><h3>If something fails</h3>
+        <p class="row"><i class="look" aria-hidden="true">!</i><span><code>kosha doctor</code> says what's wrong</span></p>
+        <p class="row"><i class="look" aria-hidden="true">!</i><span><a href="guide.html#troubleshooting">Troubleshooting</a> lists known problems</span></p>
+        <p class="row"><i class="look" aria-hidden="true">!</i><span><a href="https://github.com/Theyashsawarkar/varna/issues">Report a problem</a> on GitHub</span></p></div>
+    </div>
+  </section>
+  <section id="docs" class="block" aria-labelledby="docs-h">
+    <div class="head"><h2 id="docs-h">Read more</h2></div>
+    <nav class="bento n4" aria-labelledby="docs-h"><a class="bx glass b-guide" href="guide.html"><h3>The guide</h3><p>Everything in one page: install, use, configure.</p><span class="art lines" aria-hidden="true"><span>Getting started</span><span>Themes</span><span>Commands</span><span>Hooking up each tool</span><span>A tool with its own theme</span><span>Making a theme</span></span></a><a class="bx glass b-tr" href="guide.html#troubleshooting"><h3>Troubleshooting</h3><p>Problems by what you see, each with its fix.</p></a><a class="bx glass b-adr" href="adr/index.html"><h3>Decisions</h3><p>6 recorded: what was chosen, and why.</p></a><a class="bx glass b-log" href="changelog.html"><h3>Changelog</h3><p>What changed and why, newest first.</p><span class="art logline"><time>Unreleased</time><span>Website: pranali joins the family list in the footer; the site builder passes ruff.</span></span></a></nav>
+  </section>
+  <section id="family" class="block" aria-labelledby="family-h">
+    <div class="head"><h2 id="family-h">Part of Vayu</h2><p>varna is one of <a href="https://vayu.theyashsawarkar.dev/">Vayu</a>'s tools, a keyboard-driven Arch Linux desktop. Each is its own project; these sit beside it.</p></div>
+    <div class="group glass"><div class="list three-col"><a class="tool" href="https://kosha.theyashsawarkar.dev/"><img src="https://kosha.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>kosha</b><span>package manager</span></div></a><a class="tool" href="https://nada.theyashsawarkar.dev/"><img src="https://nada.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>nada</b><span>music player</span></div></a><a class="tool" href="https://drishya.theyashsawarkar.dev/"><img src="https://drishya.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>drishya</b><span>video player</span></div></a><a class="tool" href="https://darshan.theyashsawarkar.dev/"><img src="https://darshan.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>darshan</b><span>document viewer</span></div></a><a class="tool" href="https://sangam.theyashsawarkar.dev/"><img src="https://sangam.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>sangam</b><span>pull requests in the terminal</span></div></a><a class="tool" href="https://narada.theyashsawarkar.dev/"><img src="https://narada.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>narada</b><span>mail and chat in the terminal</span></div></a><a class="tool" href="https://pattan.theyashsawarkar.dev/"><img src="https://pattan.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>pattan</b><span>ports and tunnels</span></div></a><a class="tool" href="https://nauka.theyashsawarkar.dev/"><img src="https://nauka.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>nauka</b><span>Docker in the terminal</span></div></a></div></div>
+  </section>
+</main>
 
-[tools]
-nvim = &quot;tokyo-night&quot;
-kitty = { opacity = 0.95 }  # or just tweak one value for one tool</code></pre>
-<h2 id="making-a-theme"><a class="anchor" href="#making-a-theme">#</a>Making a theme</h2>
-<pre class="code" data-lang="sh"><code>varna new &quot;Rose Dusk&quot; --from vayu     # ~/.config/varna/themes/rose-dusk.toml
-varna edit rose-dusk
-varna apply rose-dusk</code></pre>
-<pre class="code" data-lang="toml"><code>[meta]
-name = &quot;Rose Dusk&quot;
-variant = &quot;dark&quot;          # &quot;light&quot; for a light theme
-light = &quot;rose-dawn&quot;       # optional: its twin, for `varna mode`
-
-[palette]                 # these 26 names (Catppuccin&#x27;s), all #rrggbb
-crust = &quot;#11111b&quot;  mantle = &quot;#181825&quot;  base = &quot;#1e1e2e&quot;  # ... text, red, green, blue, mauve ...
-
-[roles]                   # optional: a palette name, another role, or a hex
-accent = &quot;mauve&quot;          # the active workspace, tmux session, selections
-accent2 = &quot;pink&quot;          # popup and pane borders
-border = &quot;accent&quot;         # the focused window
-urgent = &quot;red&quot;
-ink = &quot;crust&quot;             # text on a coloured capsule
-
-[ui]                      # optional
-radius = 12
-gaps = 4
-
-[tools.tmux]              # optional: extra colours one tool&#x27;s template asks for
-window_idle = &quot;#9a9faa&quot;</code></pre>
-<p>Roles not set take their defaults (<code>varna show</code> lists them all).</p>
-<h2 id="theming-any-file"><a class="anchor" href="#theming-any-file">#</a>Theming any file</h2>
-<p>Any file can be a template: <code>{{accent}}</code> and friends are replaced on every apply.</p>
-<pre class="code" data-lang="sh"><code>varna template add ~/.config/foo/config.varna ~/.config/foo/config --tool foo</code></pre>
-<div class="table"><table><thead><tr><th>Write</th><th>Get</th></tr></thead><tbody><tr><td><code>{{accent}}</code></td><td><code>#cba6f7</code></td></tr><tr><td><code>{{accent:upper}}</code> / <code>{{accent:bare}}</code></td><td><code>#CBA6F7</code> / <code>cba6f7</code></td></tr><tr><td><code>{{base:a=0.35}}</code></td><td><code>#1e1e2e59</code> (with alpha)</td></tr><tr><td><code>{{red:rgb}}</code> / <code>{{red:rgba=0.4}}</code></td><td><code>243, 139, 168</code> / <code>rgba(243, 139, 168, 0.4)</code></td></tr><tr><td><code>{{red:semi}}</code></td><td><code>243;139;168</code> (for terminal colour codes)</td></tr><tr><td><code>{{red:alpha=0.4}}</code></td><td><code>alpha(#f38ba8, 0.4)</code> (GTK CSS)</td></tr><tr><td><code>{{peach:mix=base:0.3}}</code></td><td>peach blended 30 % toward base</td></tr><tr><td><code>{{window_idle|overlay1}}</code></td><td>a fallback when the theme lacks a name</td></tr><tr><td><code>{{gaps}}</code>, <code>{{font}}</code>, <code>{{theme_name}}</code></td><td>ui values and the theme's name</td></tr><tr><td><code>?swayfx corner_radius 12</code></td><td>the line only on SwayFX</td></tr></tbody></table></div>
-<p>An unknown name is an error, so a typo never ships a broken colour.</p>
-<h2 id="for-tool-authors"><a class="anchor" href="#for-tool-authors">#</a>For tool authors</h2>
-<p><code>~/.local/state/varna/palette.json</code> has the desktop's colours, roles and ui values, and a <code>tools</code> table with each tool's own pick. Read it at start, and watch its modification time to recolour live:</p>
-<pre class="code" data-lang="python"><code>import json, os
-p = os.path.expanduser(&quot;~/.local/state/varna/palette.json&quot;)
-try:
-    data = json.load(open(p))
-    colors = data.get(&quot;tools&quot;, {}).get(&quot;mytool&quot;, data)[&quot;colors&quot;]   # my own pick, else the desktop&#x27;s
-except (OSError, ValueError, KeyError):
-    colors = {}                                                    # no varna: keep my defaults
-accent = colors.get(&quot;accent&quot;, &quot;#cba6f7&quot;)</code></pre>
-<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting">#</a>Troubleshooting</h2>
-<ul><li><strong>A tool didn't change</strong>: <code>varna tools</code> shows whether its config includes varna; <code>varna doctor</code> prints the line to add.</li><li><strong>waybar or mako won't start</strong>: their included file is missing; <code>varna ensure</code>.</li><li><strong>The prompt, fzf, lazygit or lock screen didn't change</strong>: they take it on their next start (a new shell, the next lock).</li><li><strong>GTK apps keep their old look</strong>: <code>varna set gtk on</code>; apps that ignore <code>gtk.css</code> still get the dark/light signal.</li></ul>
-<h2 id="contributing"><a class="anchor" href="#contributing">#</a>Contributing</h2>
-<p>New themes, tool templates and fixes are welcome: see <a href="https://github.com/Theyashsawarkar/varna/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>. Design decisions are in <a href="https://github.com/Theyashsawarkar/varna/blob/main/docs/adr">docs/adr</a>.</p>
-<h2 id="license"><a class="anchor" href="#license">#</a>License</h2>
-<p><a href="https://github.com/Theyashsawarkar/varna/blob/main/LICENSE">MIT</a>. The shipped themes' palettes are from their projects (credited in each file), all MIT or Apache-2.0.</p>
-</article></div>
-<footer><div class="in glass"><div class=""><h4>Desktop</h4><div class="list"><a href="https://vayu.theyashsawarkar.dev/" class="">vayu <span>the keyboard-driven Wayland desktop</span></a></div></div><div class="g2"><h4>Apps</h4><div class="list"><a href="https://kosha.theyashsawarkar.dev/" class="">kosha <span>package manager</span></a><a href="https://nada.theyashsawarkar.dev/" class="">nada <span>music player</span></a><a href="https://drishya.theyashsawarkar.dev/" class="">drishya <span>video player</span></a><a href="https://darshan.theyashsawarkar.dev/" class="">darshan <span>document viewer</span></a><a href="https://sangam.theyashsawarkar.dev/" class="">sangam <span>pull requests in the terminal</span></a><a href="https://narada.theyashsawarkar.dev/" class="">narada <span>mail and chat in the terminal</span></a><a href="https://pattan.theyashsawarkar.dev/" class="">pattan <span>ports and tunnels</span></a><a href="https://nauka.theyashsawarkar.dev/" class="">nauka <span>Docker in the terminal</span></a><a href="https://vaikhari.theyashsawarkar.dev/" class="">vaikhari <span>posts to X and LinkedIn</span></a><a href="https://dvarapala.theyashsawarkar.dev/" class="">dvarapala <span>commands for AI agents, approved</span></a><a href="https://pramana.theyashsawarkar.dev/" class="">pramana <span>password prompts</span></a><a href="https://vesha.theyashsawarkar.dev/" class="">vesha <span>Claude Code accounts</span></a><a href="https://vishvakarma.theyashsawarkar.dev/" class="">vishvakarma <span>skills for every AI agent</span></a><a href="https://sutradhar.theyashsawarkar.dev/" class="">sutradhar <span>browser hands for AI agents</span></a><a href="https://pranali.theyashsawarkar.dev/" class="">pranali <span>one pipe from agents to tools</span></a><a href="https://ekatva.theyashsawarkar.dev/" class="">ekatva <span>phone and laptop, linked</span></a><a href="https://vagdevi.theyashsawarkar.dev/" class="">vagdevi <span>book reader for Android</span></a><a href="https://varna.theyashsawarkar.dev/" class="me" aria-current="page">varna <span>theme engine</span></a><a href="https://vinyasa.theyashsawarkar.dev/" class="">vinyasa <span>settings</span></a><a href="https://vyakarana.theyashsawarkar.dev/" class="">vyakarana <span>key grammar</span></a></div></div><div class=""><h4>Vyom</h4><div class="list"><a href="https://vyom.theyashsawarkar.dev/" class="">vyom <span>panels runtime</span></a></div></div><div class="g2"><h4>Vyom tools</h4><div class="list"><a href="https://dvara.theyashsawarkar.dev/" class="">dvara <span>apps</span></a><a href="https://ganit.theyashsawarkar.dev/" class="">ganit <span>calculator</span></a><a href="https://smriti.theyashsawarkar.dev/" class="">smriti <span>clipboard</span></a><a href="https://bhava.theyashsawarkar.dev/" class="">bhava <span>emoji</span></a><a href="https://tarang.theyashsawarkar.dev/" class="">tarang <span>Wi‑Fi</span></a><a href="https://setu.theyashsawarkar.dev/" class="">setu <span>Bluetooth</span></a><a href="https://doot.theyashsawarkar.dev/" class="">doot <span>phone</span></a><a href="https://patra.theyashsawarkar.dev/" class="">patra <span>Docker</span></a><a href="https://akashvani.theyashsawarkar.dev/" class="">akashvani <span>notifications</span></a><a href="https://raga.theyashsawarkar.dev/" class="">raga <span>YouTube</span></a><a href="https://mudra.theyashsawarkar.dev/" class="">mudra <span>keybindings</span></a><a href="https://urja.theyashsawarkar.dev/" class="">urja <span>battery</span></a><a href="https://vishram.theyashsawarkar.dev/" class="">vishram <span>power menu</span></a><a href="https://kendra.theyashsawarkar.dev/" class="">kendra <span>quick settings</span></a><a href="https://darpana.theyashsawarkar.dev/" class="">darpana <span>phone, mirrored</span></a></div></div></div>
-<div class="bottom"><span>varna is free software under the MIT license.</span><a href="https://github.com/Theyashsawarkar/varna">Source</a><a href="https://github.com/Theyashsawarkar/varna/issues">Report a problem</a><a href="changelog.html">Changelog</a><span>Part of <a href="https://vayu.theyashsawarkar.dev/">Vayu</a>.</span></div></footer>
-<script>
-document.querySelectorAll('pre.code').forEach(p=>{const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';
-b.onclick=()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Copied';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1400)})};p.appendChild(b)});
-const links=[...document.querySelectorAll('.toc a')];if(links.length){const hs=links.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
-const on=()=>{let cur=hs[0];for(const h of hs){if(h.getBoundingClientRect().top<120)cur=h}links.forEach(a=>a.classList.toggle('on',cur&&a.hash==='#'+cur.id))};
-addEventListener('scroll',on,{passive:true});on()}
-</script>
+<footer class="signoff">
+  <p class="sig">— Yash</p>
+  <p class="note">Thanks for looking. varna is one of the tools I use every day in Vayu, and it's free and open source: use it on its own, or with the whole desktop.</p>
+  <div class="row">
+    <span class="small">© 2026 · <a href="https://theyashsawarkar.dev/">Yash Sawarkar</a> · part of <a href="https://vayu.theyashsawarkar.dev/">Vayu</a> · MIT licence</span>
+    <nav class="links" aria-label="Project">
+      <a class="fl gh" href="https://github.com/Theyashsawarkar/varna" aria-label="GitHub"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><span class="lb" aria-hidden="true"><span class="t">GitHub</span></span></a>
+      <a class="fl rel" href="https://github.com/Theyashsawarkar/varna/releases" aria-label="Releases"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.2 7.2a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.2-7.2a1 1 0 0 1-.3-.7Z"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg></span><span class="lb" aria-hidden="true"><span class="t">Releases</span></span></a>
+      <a class="fl bug" href="https://github.com/Theyashsawarkar/varna/issues" aria-label="Report a problem"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6.5V5a4 4 0 0 1 8 0v1.5"/><rect x="6" y="6.5" width="12" height="13" rx="6"/><path d="M12 11v8.5M3 12h3M18 12h3M4 7l2.5 1.5M20 7l-2.5 1.5M4 18l2.5-1.5M20 18l-2.5-1.5"/></svg></span><span class="lb" aria-hidden="true"><span class="t">Report a problem</span></span></a>
+    </nav>
+  </div>
+</footer>
+<nav class="dock" aria-label="Sections">
+  <a class="home" href="index.html#top" aria-label="varna, to the top"><img src="assets/logo.svg" alt="" width="34" height="34"></a>
+  <div class="tabs">
+    <a href="#tour"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5Z" fill="currentColor"/></svg><span class="lb">Tour</span></a>
+    <a href="#features"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.4 5 5.4.6-4 3.7 1.1 5.4L12 15.5l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6Z"/></svg><span class="lb">Features</span></a>
+    <a href="#install"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg><span class="lb">Install</span></a>
+    <a href="#docs"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3-1.3 6.2-1.3 9.5.8 3.3-2.1 6.5-2.1 9.5-.8v13c-3-1.3-6.2-1.3-9.5.8-3.3-2.1-6.5-2.1-9.5-.8Z"/><path d="M12 6.3v13"/></svg><span class="lb">Docs</span></a>
+    <a href="https://github.com/Theyashsawarkar/varna"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="lb">GitHub</span></a>
+  </div>
+</nav>
 </body>
 </html>
