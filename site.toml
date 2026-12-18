@@ -28,3 +28,33 @@ icon = "live"
 title = "Your configs stay yours"
 text = "It writes one file each tool includes, nothing else."
 icon = "shield"
+
+# the tour on the home page (made by ~/dotfiles/tour: make.sh varna /home/yash/.cache/vayu-tours/wt-pub/varna); times in seconds
+[tour]
+len = 33
+label = "A 33 second tour of varna: a theme, as roles, every theme, one command, every tool"
+
+[[tour.chapters]]
+t = 0
+name = "varna"
+keys = []
+
+[[tour.chapters]]
+t = 6.2
+name = "A theme, as roles"
+keys = ["varna show"]
+
+[[tour.chapters]]
+t = 12.6
+name = "Every theme"
+keys = ["varna list"]
+
+[[tour.chapters]]
+t = 18.7
+name = "One command, every tool"
+keys = ["varna apply"]
+
+[[tour.chapters]]
+t = 28.3
+name = "Install"
+keys = []
