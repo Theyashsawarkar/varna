@@ -51,13 +51,15 @@ selection = "surface1"
 match = "#f3d47f"
 mark = "#f7b07d"
 
-# Very round, thin rims, more air between windows; panels are dark glass.
+# Very round, more air between windows; panels are dark glass. The focused
+# window's outline is the accent (near-white) at 2 px: 1 px of grey was
+# too faint to tell which window had the keys.
 [ui]
 radius = 20
 opacity = 0.82
 glass = 0.44
 gaps = 8
-border_width = 1
+border_width = 2
 
 [tools.tmux]
 # The bar's solid capsules must differ (tests/test_varna.py): these keep them apart.

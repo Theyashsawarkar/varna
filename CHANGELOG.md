@@ -2,8 +2,9 @@
 
 Newest first. Releases are tags (`vX.Y.Z`) with `VERSION` in `varna/__init__.py`.
 
-## Unreleased
+## v0.1.15 -- 2026-12-19
 
+- **The focused window is outlined in the theme's primary colour**: sway's `client.focused` uses the accent (Vayu: its near-white) instead of the `border` role, which stays for Neovim's float borders. Vayu's border width goes from 1 to 2 px, because a 1 px grey rim was too faint to tell which window had the keyboard.
 - Website: pranali joins the family list in the footer; the site builder passes ruff.
 
 ## v0.1.14 -- 2026-11-25

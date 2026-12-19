@@ -1,2 +1,2 @@
 """varna (वर्ण, "colour"): one theme for every tool."""
-VERSION = "0.1.14"
+VERSION = "0.1.15"
